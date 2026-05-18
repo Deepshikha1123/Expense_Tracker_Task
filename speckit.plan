@@ -1,0 +1,49 @@
+Speckit Project Plan
+
+Goal
+- Build a small speck management tool and repository conventions to collect concise technical notes.
+
+Milestones (incremental delivery)
+1. Plan and spec (this file) — draft and review with stakeholders.
+2. Validator CLI: `speck validate <file>` — checks front-matter JSON and basic body rules.
+3. Index generator: `speck index` — builds `index.json` of published specks.
+4. Integrations: optional `speck add`, `speck list` for local repo management.
+5. Documentation: README, examples, manual test scripts.
+
+Constraints and principles
+- Spec-first: implement features to satisfy explicit acceptance criteria.
+- Stdlib-only: only use `json`, `argparse`, `datetime`, `os`.
+- Simplicity: plain functions and dicts; avoid classes unless necessary.
+- Incremental delivery: small, reviewable steps with manual tests.
+- Manual testing required for each milestone.
+
+Acceptance criteria (for initial delivery)
+- `speck validate` returns exit code 0 for a valid speck and non-zero with a clear error message for problems.
+- `speck index` produces `index.json` listing all specks where `status` == `published` with required metadata fields.
+- All commands handle missing files gracefully; corrupted JSON yields an error and non-zero exit code.
+- All code only imports stdlib modules listed above.
+
+Risks
+- Variety in speck formatting could complicate validation; mitigated by strict front-matter JSON markers.
+- Large repositories may need performance tuning later; out of scope for initial version.
+
+Deliverables
+- `speck validate` CLI script (Python)
+- `speck index` CLI script (Python)
+- `index.json` format documented in `speckit.specify`
+- `README.md` with manual test examples
+
+Manual test plan (examples)
+- Validate a correct speck file:
+  - `python speck_validate.py path/to/speck.md` -> exit 0
+- Validate a bad speck (missing title):
+  - Should exit non-zero and print which check failed.
+- Generate index:
+  - `python speck_index.py` -> creates `index.json` containing published specks.
+
+Next steps
+- You approve this plan or request changes.
+- After approval I will implement `speck validate` as the next incremental step.
+
+Created: 2026-05-18
+Author: Automated draft

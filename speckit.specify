@@ -1,0 +1,71 @@
+Speckit Specification
+
+1. Purpose
+- Define the formal format, metadata, and lifecycle for "specks" — short, actionable technical notes.
+
+2. File format
+- Each speck is a Markdown file with a front-matter block expressed as JSON (between <!--speck-meta-start--> and <!--speck-meta-end-->).
+- Front-matter keys:
+  - title: string (max 8 words)
+  - tags: array of strings (1–3 items)
+  - author: string
+  - created: ISO-8601 date string
+  - updated: ISO-8601 date string (optional)
+  - status: one of [draft, published, archived]
+  - opinion: boolean (optional; true if opinionated)
+
+3. Body rules
+- Body length: 2–6 short paragraphs or bullet lists.
+- Include at least one concrete example when applicable (code snippet, command, config).
+- If the speck is opinionated, include a short "Tradeoffs" section explaining alternatives.
+
+4. Naming
+- File name: kebab-case derived from title, prefixed optionally with a category: e.g., `testing-mocks.md` or `git/rebase-workflow.md`.
+
+5. JSON schema (speck meta)
+- title: non-empty string
+- tags: non-empty array, max 3
+- author: non-empty string
+- created: valid ISO date
+- status: enum
+
+6. Review & lifecycle
+- Creation: author opens a PR with the speck markdown file.
+- Review: at least one approver for minor changes, two approvers recommended for new published specks.
+- Updating: keep a short changelog in the speck or update `updated` metadata.
+- Archival: set `status` to `archived` and add rationale.
+
+7. Indexing
+- An index file (index.json) lists all published specks with metadata for quick discovery.
+- Index format: JSON array of {title, path, tags, created, status}.
+
+8. CLI integration (optional)
+- A minimal CLI may expose commands: `speck add`, `speck list`, `speck show <name>`, `speck validate <file>`.
+- `speck validate` checks front-matter JSON, required fields, and basic body rules.
+
+9. Examples
+
+Example speck file contents (minimal):
+
+<!--speck-meta-start-->
+{
+  "title": "Limit test scope",
+  "tags": ["testing","strategy"],
+  "author": "Alice",
+  "created": "2026-05-18",
+  "status": "published"
+}
+<!--speck-meta-end-->
+
+- Keep unit tests small and focused.
+- Prefer table-driven tests for multiple inputs.
+
+10. Validation rules (quick)
+- Title length <= 8 words
+- 1 <= tags.length <= 3
+- created is parseable as date
+- Body present and at least one paragraph
+
+---
+Created: 2026-05-18
+Author: Automated draft

@@ -1,0 +1,19 @@
+[
+  {
+    "title": null,
+    "path": "specks/bad-speck.md",
+    "tags": [],
+    "created": "not-a-date",
+    "status": "published"
+  },
+  {
+    "title": "Limit test scope",
+    "path": "specks/limit-test-scope.md",
+    "tags": [
+      "testing",
+      "strategy"
+    ],
+    "created": "2026-05-18",
+    "status": "published"
+  }
+]

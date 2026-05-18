@@ -1,0 +1,46 @@
+Speckit Constitution
+
+1. Purpose
+- Speckit exists to collect, refine, and share brief technical insights, heuristics, and patterns ("specks") that help individuals and teams make better engineering decisions quickly.
+
+2. Scope
+- Content: short actionable notes, code idioms, decision rationales, and small templates.
+- Audience: engineers, reviewers, and contributors seeking concise technical guidance.
+
+3. Values
+- Clarity: specks must be short, specific, and unambiguous.
+- Practicality: prioritize concrete examples and reproducible steps.
+- Respect: treat contributors and readers professionally and inclusively.
+- Minimalism: prefer the smallest useful solution over exhaustive coverage.
+
+4. Writing rules
+- Title: one line, descriptive (max 8 words).
+- Body: 2–6 short paragraphs or bullet points; include an example when applicable.
+- Tags: include 1–3 tags (area, language, level).
+- Attribution: add author and date on creation; note if content is adapted.
+
+5. Contribution process
+- Draft: submit a speck as a short markdown file or PR against the repository.
+- Review: two approvers (or one approver + author) must agree on accuracy and clarity.
+- Merge: after approvals, merge and add tags and a short summary to the index.
+
+6. Decision-making
+- When opinions differ, prefer the option with empirical evidence, simple reproducibility, or broad applicability.
+- If a speck documents a subjective preference, mark it explicitly as "opinion" and explain trade-offs.
+
+7. Review & Maintenance
+- Each speck is reviewed yearly for relevance; maintainers may archive outdated specks.
+- Major conflicting updates must include a short changelog entry.
+
+8. Amendment
+- Amendments to this constitution require a documented proposal and a majority approval from active maintainers.
+
+9. Enforcement
+- Maintain a lightweight moderation process: corrections should be suggested via PRs; abusive content is not tolerated and will be removed.
+
+10. Contact
+- For questions about process or governance, open an issue in the repository or reach maintainers via the project contact list.
+
+---
+Created: 2026-05-18
+Author: Automated draft
